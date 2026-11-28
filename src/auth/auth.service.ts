@@ -1,13 +1,15 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { compare } from 'bcryptjs';
-import { sign } from 'jsonwebtoken';
+import { JwtService } from '@nestjs/jwt';
 import { UserService } from '../user/user.service';
-import { jwtSecret } from '../common/jwt-secret';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
 @Injectable()
 export class AuthService {
-  constructor(private readonly users: UserService) {}
+  constructor(
+    private readonly users: UserService,
+    private readonly jwt: JwtService,
+  ) {}
   register(dto: RegisterDto) {
     return this.users.create(dto);
   }
@@ -16,10 +18,7 @@ export class AuthService {
     if (!user || !(await compare(dto.password, user.password)))
       throw new UnauthorizedException('Identifiants incorrects');
     return {
-      access_token: sign({ userId: user.id }, jwtSecret(), {
-        expiresIn: '1h',
-        algorithm: 'HS256',
-      }),
+      access_token: await this.jwt.signAsync({ userId: user.id }),
       token_type: 'Bearer',
       expires_in: 3600,
     };
