@@ -9,7 +9,6 @@ import {
   Post,
 } from '@nestjs/common';
 import { UserService } from './user.service';
-import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 @Controller('users')
 export class UserController {
@@ -19,9 +18,6 @@ export class UserController {
   }
   @Get(':id') findOne(@Param('id', ParseIntPipe) id: number) {
     return this.users.findOne(id);
-  }
-  @Post() create(@Body() dto: CreateUserDto) {
-    return this.users.create(dto);
   }
   @Patch(':id') update(
     @Param('id', ParseIntPipe) id: number,

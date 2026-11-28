@@ -9,6 +9,13 @@ import { rethrowUniqueConflict } from '../common/repository-errors';
 @Injectable()
 export class UserService {
   constructor(@InjectRepository(User) private readonly users: Repository<User>) {}
+  findByUsernameWithPassword(username: string): Promise<User | null> {
+    return this.users
+      .createQueryBuilder('user')
+      .addSelect('user.password')
+      .where('user.username = :username', { username })
+      .getOne();
+  }
   findAll(): Promise<User[]> {
     return this.users.find();
   }
