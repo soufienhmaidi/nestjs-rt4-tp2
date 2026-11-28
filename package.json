@@ -1,0 +1,54 @@
+{
+  "name": "nestjs-rt4-tp2",
+  "version": "2.0.0",
+  "description": "TP2 NestJS RT4 \u2014 Todo, CV, TypeORM, seed, Passport JWT et r\u00f4les",
+  "main": "index.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "ts-node src/main.ts",
+    "start:prod": "node dist/src/main.js",
+    "seed:cvs": "ts-node src/commands/cv.seeder.ts",
+    "test": "ts-node test/e2e.ts",
+    "test:seed": "ts-node test/persistence.ts",
+    "token:todo": "ts-node src/commands/todo-token.ts",
+    "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
+    "format:check": "prettier --check \"src/**/*.ts\" \"test/**/*.ts\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@nestjs/common": "^11.2.12",
+    "@nestjs/core": "^11.2.12",
+    "@nestjs/platform-express": "^11.2.12",
+    "@nestjs/swagger": "^11.4.8",
+    "@nestjs/typeorm": "^11.0.3",
+    "bcryptjs": "^3.0.3",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.15.1",
+    "dotenv": "^18.0.10",
+    "jsonwebtoken": "^9.0.3",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "sql.js": "^1.17.0",
+    "typeorm": "^0.3.28"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^26.6.11",
+    "@types/supertest": "^7.2.1",
+    "supertest": "^7.3.2",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3",
+    "prettier": "^3.6.2"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  }
+}
