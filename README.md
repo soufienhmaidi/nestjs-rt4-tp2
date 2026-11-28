@@ -1,4 +1,4 @@
-# TP2 NestJS RT4 — version corrigée 2.0
+# TP4 NestJS RT4 — 
 
 API Todo et gestion de CV, conforme à la progression de l'énoncé TP2 (Aymen Sellaouti, RT4 2026–2027). La version finale est sur **`auth`**. La branche **`master`** contient uniquement l'étape antérieure à AuthModule : middleware Todo `auth-user`, CRUD et seed, sans rôle ni Passport.
 
