@@ -17,8 +17,12 @@ export class UserService {
     if (!user) throw new NotFoundException('Utilisateur introuvable');
     return user;
   }
-  async create(dto: CreateUserDto): Promise<User> {
-    const user = this.users.create({ ...dto, password: await hash(dto.password, 12) });
+  async create(dto: CreateUserDto, role = 'user'): Promise<User> {
+    const user = this.users.create({
+      ...dto,
+      role,
+      password: await hash(dto.password, 12),
+    });
     try {
       await this.users.save(user);
     } catch (error) {
@@ -41,8 +45,8 @@ export class UserService {
     await this.users.remove(await this.findOne(id));
     return { deleted: true };
   }
-  async ensureSeedUser(dto: CreateUserDto): Promise<User> {
+  async ensureSeedUser(dto: CreateUserDto, role = 'user'): Promise<User> {
     const existing = await this.users.findOneBy({ username: dto.username });
-    return existing ?? this.create(dto);
+    return existing ?? this.create(dto, role);
   }
 }

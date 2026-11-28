@@ -16,11 +16,10 @@ export class SeedService {
     const accounts = [];
     for (const username of ['admin', 'alice', 'bob']) {
       accounts.push(
-        await this.users.ensureSeedUser({
-          username,
-          email: `${username}@example.test`,
-          password,
-        }),
+        await this.users.ensureSeedUser(
+          { username, email: `${username}@example.test`, password },
+          username === 'admin' ? 'admin' : 'user',
+        ),
       );
     }
     const competencies = [];
