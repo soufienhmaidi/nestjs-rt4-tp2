@@ -25,5 +25,4 @@ export class CreateCvDto {
   @IsInt({ each: true })
   @Min(1, { each: true })
   skillIds?: number[];
-  @ApiProperty() @IsInt() @Min(1) userId!: number;
 }
