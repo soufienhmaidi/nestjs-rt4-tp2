@@ -31,11 +31,11 @@ npm start
 
 Swagger : http://localhost:3000/docs. API : http://localhost:3000. La base de démonstration `tp2-auth.sqlite` est créée automatiquement. Le seed crée `admin`, `alice`, `bob` avec le mot de passe choisi et 2 CV reliés à 4 compétences. Le rôle d'admin est assigné uniquement par le seed, jamais par l'inscription.
 
-Pour tester `master`, utiliser un dossier de travail distinct et sa propre base (`tp2.sqlite`). Arrêter le serveur avant le seed : sql.js doit avoir un seul processus écrivain. Si vous utilisiez déjà la première version, repartir d'une base de démonstration neuve dans un autre fichier ; cette refonte ne fournit pas de migration des anciennes bases.
+Pour tester `master`, utiliser un dossier de travail distinct et sa propre base (`tp2.sqlite`). Arrêter le serveur avant le seed : sql.js doit avoir un seul processus écrivain.
 
-## Corrections appliquées
+## Organisation du projet
 
-| Point | Correction |
+| Point | Description |
 |---|---|
 | Structure | `auth/`, `user/`, `cv/`, `skill/`, `todo/` ; contrôleur, service, module, entité et DTO dans des fichiers distincts |
 | Persistance | Repositories déclarés avec `TypeOrmModule.forFeature` et injectés par `@InjectRepository` ; aucun `DataSource.getRepository` dans `src` |
@@ -44,11 +44,9 @@ Pour tester `master`, utiliser un dossier de travail distinct et sa propre base 
 | Seed | `app.get(SeedService)` puis appels à UserService, SkillService et CvService ; aucune manipulation directe des repositories dans le seeder |
 | Lisibilité | Code formaté avec Prettier, une classe par fichier et imports internes relatifs |
 
-Le fichier `stage.ts` et les anciens fichiers regroupant plusieurs ressources ont disparu des branches corrigées. Les anciennes versions sont à conserver dans des branches de sauvegarde lors de la publication ; elles ne constituent plus le rendu.
-
 ## Progression Git à examiner
 
-Depuis la nouvelle base `master` :
+La branche `auth` est créée à partir de `master`, selon cette progression :
 
 1. Désactiver l'enregistrement du middleware Todo.
 2. Ajouter AuthModule et le champ `role` extensible à User.
@@ -57,8 +55,6 @@ Depuis la nouvelle base `master` :
 5. Associer les CV au compte connecté et réserver leurs mutations au propriétaire.
 6. Ajouter RolesGuard et protéger les opérations administrateur.
 7. Permettre à l'admin de lire tous les CV et au user de lire uniquement les siens.
-
-Un dernier commit rassemble le formatage, les guides et les tests supplémentaires. Les commits intermédiaires servent à examiner la construction ; seules les pointes `master` et `auth` sont les versions à exécuter/valider.
 
 ```sh
 git log --oneline master..auth
@@ -122,7 +118,7 @@ npm run test:seed
 npm run start:prod
 ```
 
-`master` possède ses tests spécifiques sans login ; `auth` conserve les 23 scénarios de sécurité initiaux et ajoute deux vérifications (désactivation du header historique et refus de userId client). Les tests utilisent une base isolée et des secrets temporaires. Voir `docs/VALIDATION.md`.
+`master` possède 16 scénarios spécifiques sans login ; `auth` possède 25 scénarios, dont la vérification du header Bearer et le refus de userId dans le body d’un CV. Les tests utilisent une base isolée et des secrets temporaires. Voir `docs/VALIDATION.md`.
 
 ## Points à expliquer à l'oral
 
@@ -130,6 +126,6 @@ Lire `docs/GUIDE_ORAL.md`. La phrase « utilisateur non connecté peut seulement
 
 La colonne `path` est un chemin de fichier ; aucun upload n'était demandé. SQLite et `synchronize: true` sont des choix pour le TP local, pas une configuration de production. La vérification visuelle d'un token dans jwt.io reste une étape de démonstration : utiliser uniquement un token local jetable, jamais un vrai secret/token de production.
 
-## Reprendre un clone de l'ancienne version
+## Travail en équipe
 
-Les branches sont reconstruites pour corriger l'historique pédagogique. Le plus simple est de cloner dans un **nouveau dossier**, sans écraser d'éventuels travaux locaux de l'équipe. Pour les prochaines évolutions, chaque membre crée sa branche depuis `auth` et propose une pull request.
+Chaque membre crée sa branche depuis `auth` et propose ses modifications par une pull request.
