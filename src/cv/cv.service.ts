@@ -20,13 +20,13 @@ export class CvService {
   ) {}
   findAll(actor: User): Promise<Cv[]> {
     return this.cvs.find({
-      where: { user: { id: actor.id } },
+      where: actor.role === 'admin' ? {} : { user: { id: actor.id } },
       relations: { user: true, skills: true },
     });
   }
   async findVisible(id: number, actor: User): Promise<Cv> {
     const cv = await this.findOne(id);
-    if (cv.user.id !== actor.id) throw new ForbiddenException();
+    if (actor.role !== 'admin' && cv.user.id !== actor.id) throw new ForbiddenException();
     return cv;
   }
   async findOne(id: number): Promise<Cv> {
