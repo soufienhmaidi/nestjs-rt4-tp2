@@ -50,4 +50,4 @@ Les tests vérifient le middleware, l'injection exacte de `userId`, les droits s
 
 ## Étapes Git
 
-`auth` est créée à partir de cette étape corrigée de `master`. Ses commits ajoutent successivement la désactivation du middleware, AuthModule et role, l'inscription/login, Passport JWT, la propriété des CV, les rôles et le filtrage de lecture. Aucun commutateur `stage.ts` n'est utilisé. Les anciennes versions sont conservées dans des branches `backup/` avant mise à jour des références principales.
+`auth` est créée à partir de `master`. Ses commits ajoutent successivement la désactivation du middleware, AuthModule et role, l'inscription/login, Passport JWT, la propriété des CV, les rôles et le filtrage de lecture. Aucun commutateur `stage.ts` n'est utilisé.
