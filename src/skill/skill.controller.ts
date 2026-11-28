@@ -21,22 +21,29 @@ import { UpdateSkillDto } from './dto/update-skill.dto';
 @Controller('skills')
 export class SkillController {
   constructor(private readonly skills: SkillService) {}
-  @Get() findAll() {
+
+  @Get()
+  findAll() {
     return this.skills.findAll();
   }
-  @Get(':id') findOne(@Param('id', ParseIntPipe) id: number) {
+
+  @Get(':id')
+  findOne(@Param('id', ParseIntPipe) id: number) {
     return this.skills.findOne(id);
   }
+
   @Roles('admin')
   @Post()
   create(@Body() dto: CreateSkillDto) {
     return this.skills.create(dto);
   }
+
   @Roles('admin')
   @Patch(':id')
   update(@Param('id', ParseIntPipe) id: number, @Body() dto: UpdateSkillDto) {
     return this.skills.update(id, dto);
   }
+
   @Roles('admin')
   @Delete(':id')
   remove(@Param('id', ParseIntPipe) id: number) {

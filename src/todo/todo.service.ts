@@ -12,9 +12,11 @@ export class TodoService {
     @InjectRepository(Todo) private readonly todos: Repository<Todo>,
     private readonly users: UserService,
   ) {}
+
   findAll(userId: number): Promise<Todo[]> {
     return this.todos.find({ where: { user: { id: userId } } });
   }
+
   async create(dto: CreateTodoDto, userId: number): Promise<Todo> {
     const user = await this.users.findOne(userId);
     return this.todos.save(this.todos.create({ ...dto, user }));
@@ -25,10 +27,12 @@ export class TodoService {
     ownerOnly(todo.user.id, userId);
     return todo;
   }
+
   async update(id: number, dto: UpdateTodoDto, userId: number): Promise<Todo> {
     const todo = await this.ownedTodo(id, userId);
     return this.todos.save(Object.assign(todo, dto));
   }
+
   async remove(id: number, userId: number): Promise<{ deleted: boolean }> {
     await this.todos.remove(await this.ownedTodo(id, userId));
     return { deleted: true };

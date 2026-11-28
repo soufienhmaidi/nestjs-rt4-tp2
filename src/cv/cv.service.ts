@@ -18,17 +18,20 @@ export class CvService {
     private readonly users: UserService,
     private readonly skills: SkillService,
   ) {}
+
   findAll(actor: User): Promise<Cv[]> {
     return this.cvs.find({
       where: actor.role === 'admin' ? {} : { user: { id: actor.id } },
       relations: { user: true, skills: true },
     });
   }
+
   async findVisible(id: number, actor: User): Promise<Cv> {
     const cv = await this.findOne(id);
     if (actor.role !== 'admin' && cv.user.id !== actor.id) throw new ForbiddenException();
     return cv;
   }
+
   async findOne(id: number): Promise<Cv> {
     const cv = await this.cvs.findOne({
       where: { id },
@@ -37,6 +40,7 @@ export class CvService {
     if (!cv) throw new NotFoundException('CV introuvable');
     return cv;
   }
+
   async create(dto: CreateCvDto, userId: number): Promise<Cv> {
     const { skillIds = [], ...data } = dto;
     const user = await this.users.findOne(userId);
@@ -47,6 +51,7 @@ export class CvService {
       rethrowUniqueConflict(error, 'Un CV avec ce CIN existe déjà pour cet utilisateur');
     }
   }
+
   async update(id: number, dto: UpdateCvDto, actorId: number): Promise<Cv> {
     const cv = await this.findOne(id);
     ownerOnly(cv.user.id, actorId);
@@ -59,12 +64,14 @@ export class CvService {
       rethrowUniqueConflict(error, 'Un CV avec ce CIN existe déjà pour cet utilisateur');
     }
   }
+
   async remove(id: number, actorId: number): Promise<{ deleted: boolean }> {
     const cv = await this.findOne(id);
     ownerOnly(cv.user.id, actorId);
     await this.cvs.remove(cv);
     return { deleted: true };
   }
+
   async ensureSeedCv(dto: SeedCvInput): Promise<Cv> {
     const existing = await this.cvs.findOne({
       where: { user: { id: dto.userId }, cin: dto.cin },

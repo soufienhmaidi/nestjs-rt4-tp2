@@ -7,6 +7,7 @@ import { TodoRequest } from '../interfaces/todo-request.interface';
 @Injectable()
 export class TodoAuthMiddleware implements NestMiddleware {
   constructor(private readonly users: UserService) {}
+
   async use(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
       const token = req.headers['auth-user'];

@@ -13,7 +13,7 @@ async function bootstrap() {
   configure(app);
   const config = new DocumentBuilder()
     .setTitle('RT4 — TP2 NestJS')
-    .setVersion('1.0')
+    .setVersion('2.0')
     .addBearerAuth()
     .build();
   SwaggerModule.setup('docs', app, SwaggerModule.createDocument(app, config));

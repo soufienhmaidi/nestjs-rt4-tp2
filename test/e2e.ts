@@ -209,6 +209,16 @@ async function test() {
         .expect(200);
       await request(http).get('/users').set(auth(b)).expect(403);
     });
+    await check('middleware désactivé : auth-user seul ne suffit plus', async () => {
+      await request(http).get('/todos').set('auth-user', a).expect(401);
+    });
+    await check('CV : userId dans le body refusé', async () => {
+      await request(http)
+        .post('/cvs')
+        .set(auth(a))
+        .send({ ...cv, userId: bob.id })
+        .expect(400);
+    });
     await check('Todo exige un token', async () => {
       await request(http).get('/todos').expect(401);
     });

@@ -10,9 +10,11 @@ export class AuthService {
     private readonly users: UserService,
     private readonly jwt: JwtService,
   ) {}
+
   register(dto: RegisterDto) {
     return this.users.create(dto);
   }
+
   async login(dto: LoginDto) {
     const user = await this.users.findByUsernameWithPassword(dto.username);
     if (!user || !(await compare(dto.password, user.password)))

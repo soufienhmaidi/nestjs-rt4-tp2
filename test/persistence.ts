@@ -33,6 +33,14 @@ async function run() {
       try {
         const db = app.get(DataSource);
         assert.equal(await db.getRepository(User).count(), 3);
+        assert.equal(
+          (await db.getRepository(User).findOneByOrFail({ username: 'admin' })).role,
+          'admin',
+        );
+        assert.equal(
+          (await db.getRepository(User).findOneByOrFail({ username: 'alice' })).role,
+          'user',
+        );
         assert.equal(await db.getRepository(Cv).count(), 2);
         assert.equal(await db.getRepository(Skill).count(), 4);
         const cvs = await db.getRepository(Cv).find({ relations: ['user', 'skills'] });

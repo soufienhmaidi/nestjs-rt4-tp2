@@ -12,6 +12,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
       algorithms: ['HS256'],
     });
   }
+
   async validate(payload: { userId?: number }) {
     if (!Number.isInteger(payload.userId) || payload.userId! < 1)
       throw new UnauthorizedException();

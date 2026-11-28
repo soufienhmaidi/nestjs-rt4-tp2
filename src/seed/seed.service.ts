@@ -9,6 +9,7 @@ export class SeedService {
     private readonly skills: SkillService,
     private readonly cvs: CvService,
   ) {}
+
   async run(): Promise<void> {
     const password = process.env.SEED_PASSWORD;
     if (!password || password.length < 8)

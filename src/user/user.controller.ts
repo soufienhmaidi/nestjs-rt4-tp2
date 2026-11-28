@@ -6,7 +6,6 @@ import {
   Param,
   ParseIntPipe,
   Patch,
-  Post,
 } from '@nestjs/common';
 import { UseGuards } from '@nestjs/common';
 import { ApiBearerAuth } from '@nestjs/swagger';
@@ -21,19 +20,24 @@ import { UpdateUserDto } from './dto/update-user.dto';
 @Controller('users')
 export class UserController {
   constructor(private readonly users: UserService) {}
-  @Get() findAll() {
+
+  @Get()
+  findAll() {
     return this.users.findAll();
   }
-  @Get(':id') findOne(@Param('id', ParseIntPipe) id: number) {
+
+  @Get(':id')
+  findOne(@Param('id', ParseIntPipe) id: number) {
     return this.users.findOne(id);
   }
-  @Patch(':id') update(
-    @Param('id', ParseIntPipe) id: number,
-    @Body() dto: UpdateUserDto,
-  ) {
+
+  @Patch(':id')
+  update(@Param('id', ParseIntPipe) id: number, @Body() dto: UpdateUserDto) {
     return this.users.update(id, dto);
   }
-  @Delete(':id') remove(@Param('id', ParseIntPipe) id: number) {
+
+  @Delete(':id')
+  remove(@Param('id', ParseIntPipe) id: number) {
     return this.users.remove(id);
   }
 }
